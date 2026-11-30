@@ -1,6 +1,6 @@
 $(document).ready(function () {
 	axios
-		.get("/hwp-mono-web/data/latest-release.json")
+		.get("/data/latest-release.json")
 		.then(function (response) {
 			const release = response.data;
 
@@ -10,8 +10,7 @@ $(document).ready(function () {
 				year: "numeric",
 			});
 
-			$("#latest-version").text(release.tag_name);
-			$("#published-at").text(publishedAt);
+			$("#latest-version").text(`${release.tag_name} (${publishedAt})`);
 
 			if (release.browser_download_url) {
 				$("#download-link").removeClass("disabled").removeAttr("aria-disabled").attr("href", release.browser_download_url);
