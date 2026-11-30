@@ -6,3 +6,6 @@ baseurl: "/hwp-mono-web"
 
 markdown: kramdown
 permalink: pretty
+
+exclude:
+  - "*.map"

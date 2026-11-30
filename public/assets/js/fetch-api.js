@@ -1,6 +1,6 @@
 $(document).ready(function () {
 	axios
-		.get("./data/latest-release.json")
+		.get("/hwp-mono-web/data/latest-release.json")
 		.then(function (response) {
 			const release = response.data;
 
