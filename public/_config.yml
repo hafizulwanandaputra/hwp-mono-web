@@ -1,0 +1,8 @@
+title: HWP Mono
+description: A monospace font family based on Iosevka.
+
+url: "https://hafizulwanandaputra.github.io"
+baseurl: "/hwp-mono-web"
+
+markdown: kramdown
+permalink: pretty
