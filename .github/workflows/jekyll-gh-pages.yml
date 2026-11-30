@@ -1,0 +1,97 @@
+
+name: Deploy HWP Mono Website
+
+on:
+  push:
+    branches:
+      - main
+
+  schedule:
+    - cron: '17 */6 * * *'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # 1. Checkout website repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Configure GitHub Pages
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      # 3. Setup Ruby and Bundler
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      # 4. Fetch latest HWP Mono release
+      - name: Fetch latest HWP Mono release
+        run: |
+          mkdir -p public/_data
+
+          curl --fail --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/hafizulwanandaputra/hwp-mono-font/releases/latest \
+          | jq '{
+              tag_name,
+              published_at,
+              browser_download_url: (
+                .assets[0].browser_download_url // null
+              )
+            }' > public/_data/latest-release.json
+
+      # 5. Validate release data
+      - name: Validate release data
+        run: |
+          test -f public/index.html
+          test -f public/_config.yml
+          test -f public/_data/latest-release.json
+
+          jq -e '.tag_name and .published_at' \
+            public/_data/latest-release.json
+
+      # 6. Build Jekyll website
+      - name: Build Jekyll website
+        run: |
+          bundle exec jekyll build \
+            --source public \
+            --destination _site \
+            --config public/_config.yml
+
+      # 7. Validate build output
+      - name: Validate build output
+        run: |
+          test -f _site/index.html
+          echo "Jekyll build completed successfully."
+          ls -lah _site/
+
+      # 8. Upload GitHub Pages artifact
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      # 9. Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
