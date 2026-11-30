@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>HWP Mono Font</title>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+		<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSansMono/HwpSansMono.css" rel="stylesheet" />
+		<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSerifMono/HwpSerifMono.css" rel="stylesheet" />
+		<link href="assets/fonts/IosevkaTermSS06/IosevkaTermSS06.css" rel="stylesheet" />
+		<link href="assets/fonts/IosevkaTermSlab/IosevkaTermSlab.css" rel="stylesheet" />
+		<link href="assets/fonts/base-font.css" rel="stylesheet" />
+		<link href="assets/fontawesome/css/all.css" rel="stylesheet" />
+		<style>
+			.hwp-sans-font {
+				font-family: "HWP Sans Mono Web", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+			}
+
+			.hwp-serif-font {
+				font-family: "HWP Serif Mono Web", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+			}
+
+			.iosevka-ss06-font {
+				font-family: "Iosevka Term SS06 Web", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+			}
+
+			.iosevka-ss06-oblique-font {
+				font-family: "Iosevka Term SS06 Web Oblique", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+			}
+
+			.iosevka-slab-ss06-font {
+				font-family: "Iosevka Term Slab Web", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+				font-feature-settings: "ss06" 1;
+			}
+
+			.iosevka-slab-ss06-oblique-font {
+				font-family: "Iosevka Term Slab Web Oblique", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+				font-feature-settings: "ss06" 1;
+			}
+
+			.no-fluid-content {
+				--bs-gutter-x: 1.5rem;
+				--bs-gutter-y: 0;
+				width: 100%;
+				padding-inline: calc(var(--bs-gutter-x) * 0.5);
+				margin-inline: auto;
+				max-width: 1140px;
+			}
+
+			#language-list {
+				column-count: 2; /* 2 columns on screens under 540px */
+				column-gap: 30px;
+			}
+
+			#language-list li {
+				break-inside: avoid; /* Keeps multi-line items intact */
+				margin-bottom: 8px;
+			}
+
+			/* 3 columns on screens 540px and wider */
+			@media (min-width: 540px) {
+				#language-list {
+					column-count: 3;
+					column-gap: 40px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="bg-body py-10">
+			<div class="no-fluid-content">
+				<div class="text-center">
+					<h1 class="fs-6xl hwp-sans-font"><span style="font-weight: 900">HWP</span> <span style="font-weight: 100">Mono</span></h1>
+					<h3 class="fw-light">Monospaced font based on Iosevka • made by Hafizul Wananda Putra</h3>
+					<p class="mt-10">Current version: <span id="latest-version"></span></p>
+					<a class="btn-solid btn-lg theme-primary fs-xl" id="download-link" href="#" role="button"><i class="fa-solid fa-download"></i> Download Font</a>
+					<a class="btn-subtle btn-lg theme-inverse fs-xl" id="github-link" href="https://github.com/hafizulwanandaputra/hwp-mono-font" role="button" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+				</div>
+			</div>
+		</div>
+		<div class="bg-2 py-10">
+			<div class="no-fluid-content">
+				<h2 class="text-center">What is the HWP Mono Font?</h2>
+				<hr />
+				<p>HWP Mono is a font created based on the <a href="https://github.com/be5invis/Iosevka" target="_blank">Iosevka</a> font using <a href="https://typeof.net/Iosevka/customizer" target="_blank">Iosevka Customizer</a> inherited from ss06 variant. This is the updated font from previous name, Iosevka HWP, which had to be removed because the previous font name contained Reserved Font Name (RFN) which violates the SIL Open Font License v1.1. This font family includes sans serif family (HWP Sans Mono) and serif family (HWP Serif Mono) with only monospace variant.</p>
+			</div>
+		</div>
+		<div class="bg-body py-10">
+			<div class="no-fluid-content">
+				<h2 class="text-center">Changes from Iosevka SS06 Variant</h2>
+				<hr />
+				<ol>
+					<li>
+						<div>Default width is set to 600</div>
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th scope="col">HWP Sans Mono</th>
+									<th scope="col">Iosevka SS06</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto text-break hwp-sans-font fs-xl fw-normal">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 1234567890.,:;!@#$%^*()/|\</th>
+									<td class="overflow-auto text-break iosevka-ss06-font fs-xl fw-normal">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 1234567890.,:;!@#$%^*()/|\</td>
+								</tr>
+							</tbody>
+						</table>
+					</li>
+					<li>
+						<div>Modified variants for all variants.</div>
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th scope="col">HWP Sans Mono</th>
+									<th scope="col">Iosevka SS06</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto hwp-sans-font fs-xl fw-normal">1 2 7 0 D G I J Q a i j l t w δ ι ξ χ а Ж ж К к ф … * @ ¢ ¶</th>
+									<td class="overflow-auto iosevka-ss06-font fs-xl fw-normal">1 2 7 0 D G I J Q a i j l t w δ ι ξ χ а Ж ж К к ф … * @ ¢ ¶</td>
+								</tr>
+							</tbody>
+							<thead>
+								<tr>
+									<th scope="col">HWP Sans Mono Italic</th>
+									<th scope="col">Iosevka SS06 Italic</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto hwp-sans-font fs-xl fw-normal fst-italic">в ж ь ы</th>
+									<td class="overflow-auto iosevka-ss06-font fs-xl fw-normal fst-italic">в ж ь ы</td>
+								</tr>
+							</tbody>
+							<thead>
+								<tr>
+									<th scope="col">HWP Serif Mono</th>
+									<th scope="col">Iosevka Slab SS06</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto hwp-serif-font fs-xl fw-normal">2 5 6 7 8 9 0 C D G J K S a c g j k l r s t w δ ι λ ξ χ ∂ а З з ф Э э ij öẋ ., … * @ ¢ ? ¶</th>
+									<td class="overflow-auto iosevka-slab-ss06-font fs-xl fw-normal">2 5 6 7 8 9 0 C D G J K S a c g j k l r s t w δ ι λ ξ χ ∂ а З з ф Э э ij öẋ ., … * @ ¢ ? ¶</td>
+								</tr>
+							</tbody>
+							<thead>
+								<tr>
+									<th scope="col">HWP Serif Mono Italic</th>
+									<th scope="col">Iosevka Slab SS06 Italic</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto hwp-serif-font fs-xl fw-normal fst-italic">a b e f h i k l m n q r v w x y ſ ß а в ж к у ь ы</th>
+									<td class="overflow-auto iosevka-slab-ss06-font fs-xl fw-normal fst-italic">a b e f h i k l m n q r v w x y ſ ß а в ж к у ь ы</td>
+								</tr>
+							</tbody>
+						</table>
+					</li>
+					<li>
+						<div>Use discretionary ligatures for default ligatures.</div>
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th scope="col">HWP Sans Mono</th>
+									<th scope="col">Iosevka SS06</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto hwp-sans-font fs-xl fw-normal fg-4"><span class="fg-body">-&lt;&lt; -&lt; -&lt;-</span> &lt;-- &lt;--- &lt;&lt;- &lt;- -&gt; -&gt;&gt; --&gt; ---&gt; <span class="fg-body">-&gt;- &gt;- &gt;&gt;- =&lt;&lt; =&lt; =&lt;=</span> &lt;== &lt;=== <span class="fg-body">&lt;&lt;=</span> &lt;= =&gt; =&gt;&gt; ==&gt; ===&gt; <span class="fg-body">=&gt;=</span> &gt;= <span class="fg-body">&gt;&gt;=</span> &lt;-&gt; &lt;--&gt; &lt;---&gt; &lt;----&gt; &lt;=&gt; &lt;==&gt; &lt;===&gt; &lt;====&gt; :: ::: __ &lt;~~ &lt;/ &lt;/&gt; /&gt; ~~&gt; == != /= ~= &lt;&gt; === !== !=== =/= =!= &lt;: := *= *+ &lt;* &lt;*&gt; *&gt; &lt;| &lt;|&gt; |&gt; &lt;. &lt;.&gt; .&gt; +* =* =: :&gt; (* *) /* */ <span class="fg-body">[| |] {| |} ++</span> +++ <span class="fg-body">\/ /\ |- -|</span> &lt;!-- &lt;!---</th>
+									<td class="overflow-auto iosevka-ss06-font fs-xl fw-normal fg-4">-&lt;&lt; -&lt; -&lt;- &lt;-- &lt;--- &lt;&lt;- &lt;- -&gt; -&gt;&gt; --&gt; ---&gt; -&gt;- &gt;- &gt;&gt;- =&lt;&lt; =&lt; =&lt;= &lt;== &lt;=== &lt;&lt;= &lt;= =&gt; =&gt;&gt; ==&gt; ===&gt; =&gt;= &gt;= &gt;&gt;= &lt;-&gt; &lt;--&gt; &lt;---&gt; &lt;----&gt; &lt;=&gt; &lt;==&gt; &lt;===&gt; &lt;====&gt; :: ::: __ &lt;~~ &lt;/ &lt;/&gt; /&gt; ~~&gt; == != /= ~= &lt;&gt; === !== !=== =/= =!= &lt;: := *= *+ &lt;* &lt;*&gt; *&gt; &lt;| &lt;|&gt; |&gt; &lt;. &lt;.&gt; .&gt; +* =* =: :&gt; (* *) /* */ [| |] {| |} ++ +++ \/ /\ |- -| &lt;!-- &lt;!---</td>
+								</tr>
+							</tbody>
+						</table>
+					</li>
+					<li>
+						<div>Oblique variants were not included.</div>
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th scope="col">HWP Sans Mono</th>
+									<th scope="col">Iosevka SS06</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto hwp-sans-font fs-xl fw-normal">Regular AaBbYyZz123<br /><em>Italic AaBbYyZz123</em></th>
+									<td class="overflow-auto iosevka-ss06-font fs-xl fw-normal">Regular AaBbYyZz123<br /><em>Italic AaBbYyZz123</em><br /><span class="iosevka-ss06-oblique-font fg-4">Oblique AaBbYyZz123</span></td>
+								</tr>
+							</tbody>
+						</table>
+					</li>
+				</ol>
+			</div>
+		</div>
+		<div class="bg-2 py-10">
+			<div class="no-fluid-content">
+				<h1 class="text-center">Font Preview</h1>
+				<hr />
+				<h2>Weights</h2>
+				<p>HWP Mono font includes 9 weights from <span style="font-weight: 100">Thin</span> into <span style="font-weight: 900">Heavy</span></p>
+				<div class="row row-cols-1 lg:row-cols-2 fs-4xl pb-5">
+					<div class="hwp-sans-font"><span style="font-weight: 100">100 Thin</span><br /><span style="font-weight: 200">200 ExtraLight</span><br /><span style="font-weight: 300">300 Light</span><br /><span style="font-weight: 400">400 Regular</span><br /><span style="font-weight: 500">500 Medium</span><br /><span style="font-weight: 600">600 SemiBold</span><br /><span style="font-weight: 700">700 Bold</span><br /><span style="font-weight: 800">800 ExtraBold</span><br /><span style="font-weight: 900">900 Heavy</span></div>
+					<div class="hwp-serif-font"><span style="font-weight: 100">100 Thin</span><br /><span style="font-weight: 200">200 ExtraLight</span><br /><span style="font-weight: 300">300 Light</span><br /><span style="font-weight: 400">400 Regular</span><br /><span style="font-weight: 500">500 Medium</span><br /><span style="font-weight: 600">600 SemiBold</span><br /><span style="font-weight: 700">700 Bold</span><br /><span style="font-weight: 800">800 ExtraBold</span><br /><span style="font-weight: 900">900 Heavy</span></div>
+				</div>
+				<h2>Slopes</h2>
+				<p>HWP Mono font includes 2 slopes: Regular and <em>Italic</em></p>
+				<div class="row row-cols-1 lg:row-cols-2 fs-4xl pb-5">
+					<div class="hwp-sans-font">Regular<br /><em>Italic</em></div>
+					<div class="hwp-serif-font">Regular<br /><em>Italic</em></div>
+				</div>
+				<h2>Characters</h2>
+				<p>HWP Mono font includes Latin, Greek, Cyrillic, and Armenian Scripts.</p>
+				<div class="p-5 mb-3 rounded-9 bg-3">
+					<label for="fontWeight1" class="form-label">Font Weight</label>
+					<div class="form-range">
+						<input type="range" class="form-range-input" min="100" max="900" step="100" value="400" list="fontWeight1List" id="fontWeight1" />
+					</div>
+					<small class="form-text">Drag the slider to set the font weight</small>
+					<datalist id="fontWeight1List">
+						<option value="100" label="100"></option>
+						<option value="200" label="200"></option>
+						<option value="300" label="300"></option>
+						<option value="400" label="400"></option>
+						<option value="500" label="500"></option>
+						<option value="600" label="600"></option>
+						<option value="700" label="700"></option>
+						<option value="800" label="800"></option>
+						<option value="900" label="900"></option>
+					</datalist>
+				</div>
+				<h3>Latin</h3>
+				<div class="row row-cols-2 fs-xl pb-5">
+					<div class="hwp-sans-font large-preview">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz Àà Áá Ââ Ãã Ää Åå Āā Ăă Ąą Ææ Çç Ćć Ĉĉ Ċċ Čč Ðð Ďď Đđ Èè Éé Êê Ëë Ēē Ĕĕ Ėė Ęę Ěě Ìì Íí Îî Ïï Ĩĩ Īī Ĭĭ Įį İi Ññ Ńń Ņņ Ňň Òò Óó Ôô Õõ Öö Øø Ōō Ŏŏ Őő Œœ Ŕŕ Ŗŗ Řř Śś Ŝŝ Şş Šš Ùù Úú Ûû Üü Ũũ Ūū Ŭŭ Ůů Űű Ųų Ýý Ŷŷ Ÿÿ Źź Żż Žž Þþ ẞß</div>
+					<div class="hwp-serif-font large-preview">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz Àà Áá Ââ Ãã Ää Åå Āā Ăă Ąą Ææ Çç Ćć Ĉĉ Ċċ Čč Ðð Ďď Đđ Èè Éé Êê Ëë Ēē Ĕĕ Ėė Ęę Ěě Ìì Íí Îî Ïï Ĩĩ Īī Ĭĭ Įį İi Ññ Ńń Ņņ Ňň Òò Óó Ôô Õõ Öö Øø Ōō Ŏŏ Őő Œœ Ŕŕ Ŗŗ Řř Śś Ŝŝ Şş Šš Ùù Úú Ûû Üü Ũũ Ūū Ŭŭ Ůů Űű Ųų Ýý Ŷŷ Ÿÿ Źź Żż Žž Þþ ẞß</div>
+				</div>
+				<h3>Greek</h3>
+				<div class="row row-cols-2 fs-xl pb-5">
+					<div class="hwp-sans-font large-preview">Αα Ββ Γγ Δδ Εε Ζζ Ηη Θθ Ιι Κκ Λλ Μμ Νν Ξξ Οο Ππ Ρρ Σσ Ττ Υυ Φφ Χχ Ψψ Ωω Άά Έέ Ήή Ίί Όό Ύύ Ώώ Ϊϊ Ϋϋ ΐ ΰ Σς ϐ ϑ ϕ ϖ</div>
+					<div class="hwp-serif-font large-preview">Αα Ββ Γγ Δδ Εε Ζζ Ηη Θθ Ιι Κκ Λλ Μμ Νν Ξξ Οο Ππ Ρρ Σσ Ττ Υυ Φφ Χχ Ψψ Ωω Άά Έέ Ήή Ίί Όό Ύύ Ώώ Ϊϊ Ϋϋ ΐ ΰ Σς ϐ ϑ ϕ ϖ</div>
+				</div>
+				<h3>Cyrillic</h3>
+				<div class="row row-cols-2 fs-xl pb-5">
+					<div class="hwp-sans-font large-preview">Аа Бб Вв Гг Дд Ее Ёё Жж Зз Ии Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф Хх Цц Чч Шш Щщ Ъъ Ыы Ьь Ээ Юю Яя Ѓѓ Ѕѕ Іі Її Јј Љљ Њњ Ћћ Ќќ Ўў Џџ</div>
+					<div class="hwp-serif-font large-preview">Аа Бб Вв Гг Дд Ее Ёё Жж Зз Ии Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф Хх Цц Чч Шш Щщ Ъъ Ыы Ьь Ээ Юю Яя Ѓѓ Ѕѕ Іі Її Јј Љљ Њњ Ћћ Ќќ Ўў Џџ</div>
+				</div>
+				<h3>Armenian</h3>
+				<div class="row row-cols-2 fs-xl pb-5">
+					<div class="hwp-sans-font large-preview">Աա Բբ Գգ Դդ Եե Զզ Էէ Ըը Թթ Ժժ Իի Լլ Խխ Ծծ Կկ Հհ Ձձ Ղղ Ճճ Մմ Յյ Նն Շշ Ոո Չչ Պպ Ջջ Ռռ Սս Վվ Տտ Րր Ցց Ււ Փփ Քք Օօ Ֆֆ</div>
+					<div class="hwp-serif-font large-preview">Աա Բբ Գգ Դդ Եե Զզ Էէ Ըը Թթ Ժժ Իի Լլ Խխ Ծծ Կկ Հհ Ձձ Ղղ Ճճ Մմ Յյ Նն Շշ Ոո Չչ Պպ Ջջ Ռռ Սս Վվ Տտ Րր Ցց Ււ Փփ Քք Օօ Ֆֆ</div>
+				</div>
+				<h3>Numbers and Punctuations</h3>
+				<div class="row row-cols-2 fs-xl pb-5">
+					<div class="hwp-sans-font large-preview">0123456789 ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~</div>
+					<div class="hwp-serif-font large-preview">0123456789 ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~</div>
+				</div>
+				<h2>Text Examples</h2>
+				<h3>Article 1 of the Universal Declaration of Human Rights (UDHR)</h3>
+				<div class="p-5 mb-3 rounded-9 bg-3">
+					<label for="fontWeight2" class="form-label">Font Weight</label>
+					<div class="form-range">
+						<input type="range" class="form-range-input" min="100" max="900" step="100" value="400" list="fontWeight2List" id="fontWeight2" />
+					</div>
+					<small class="form-text">Drag the slider to set the font weight</small>
+					<datalist id="fontWeight2List">
+						<option value="100" label="100"></option>
+						<option value="200" label="200"></option>
+						<option value="300" label="300"></option>
+						<option value="400" label="400"></option>
+						<option value="500" label="500"></option>
+						<option value="600" label="600"></option>
+						<option value="700" label="700"></option>
+						<option value="800" label="800"></option>
+						<option value="900" label="900"></option>
+					</datalist>
+				</div>
+				<div class="row row-cols-2 fs-md pb-5">
+					<div class="hwp-sans-font text-preview">
+						<p>All human beings are born free and equal in dignity and rights.</p>
+						<p>Wszyscy ludzie rodzą się wolni i równi w godności i prawach.</p>
+						<p>Bütün insanlar azad, ləyaqət və hüquqlar baxımından bərabər doğulurlar.</p>
+						<p>Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα.</p>
+						<p>Все люди рождаются свободными и равными в своём достоинстве и правах.</p>
+						<p>Барлық адамдар тумысынан еркін және қадір-қасиеті мен құқықтары тең болып дүниеге келеді.</p>
+						<p>Сва људска бића рађају се слободна и једнака у достојанству и правима.</p>
+						<p>Բոլոր մարդիկ ծնվում են ազատ և հավասար իրենց արժանապատվությամբ և իրավունքներով։</p>
+					</div>
+					<div class="hwp-serif-font text-preview">
+						<p>All human beings are born free and equal in dignity and rights.</p>
+						<p>Wszyscy ludzie rodzą się wolni i równi w godności i prawach.</p>
+						<p>Bütün insanlar azad, ləyaqət və hüquqlar baxımından bərabər doğulurlar.</p>
+						<p>Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα.</p>
+						<p>Все люди рождаются свободными и равными в своём достоинстве и правах.</p>
+						<p>Барлық адамдар тумысынан еркін және қадір-қасиеті мен құқықтары тең болып дүниеге келеді.</p>
+						<p>Сва људска бића рађају се слободна и једнака у достојанству и правима.</p>
+						<p>Բոլոր մարդիկ ծնվում են ազատ և հավասար իրենց արժանապատվությամբ և իրավունքներով։</p>
+					</div>
+				</div>
+				<h2>Try It!</h2>
+				<p>Try the HWP Mono font by typing your own text below. You can also change the font style and font weight.</p>
+				<div class="p-5 mb-3 rounded-9 bg-3">
+					<div class="row row-cols-2">
+						<div class="mb-3">
+							<legend for="fontFamily" class="form-label">Font Family</legend>
+							<div>
+								<div class="form-field">
+									<input class="radio" name="fontFamily" type="radio" id="fontFamilySans" value="sans" />
+									<label for="fontFamilySans" class="hwp-sans-font">HWP Sans Mono</label>
+								</div>
+								<div class="form-field">
+									<input class="radio" name="fontFamily" type="radio" id="fontFamilySerif" value="serif" />
+									<label for="fontFamilySerif" class="hwp-serif-font">HWP Serif Mono</label>
+								</div>
+							</div>
+						</div>
+						<div class="mb-3">
+							<legend for="fontSlopes" class="form-label">Font Slopes</legend>
+							<div>
+								<div class="form-field">
+									<input class="radio" name="fontSlopes" type="radio" id="fontSlopesRegular" value="normal" />
+									<label for="fontSlopesRegular" class="hwp-sans-font fst-normal">Regular</label>
+								</div>
+								<div class="form-field">
+									<input class="radio" name="fontSlopes" type="radio" id="fontSlopesItalic" value="italic" />
+									<label for="fontSlopesItalic" class="hwp-sans-font fst-italic">Italic</label>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="mb-3">
+						<label for="fontSize" class="form-label">Font Size <span class="badge theme-inverse" id="fontSizeValue">12 pt</span></label>
+						<div class="form-range">
+							<input type="range" class="form-range-input" min="8" max="72" step="1" value="12" id="fontSize" />
+						</div>
+						<small class="form-text">Drag the slider to set the font size</small>
+					</div>
+					<div>
+						<label for="fontWeight3" class="form-label">Font Weight</label>
+						<div class="form-range">
+							<input type="range" class="form-range-input" min="100" max="900" step="100" value="400" list="fontWeight3List" id="fontWeight3" />
+						</div>
+						<small class="form-text">Drag the slider to set the font weight</small>
+						<datalist id="fontWeight3List">
+							<option value="100" label="100"></option>
+							<option value="200" label="200"></option>
+							<option value="300" label="300"></option>
+							<option value="400" label="400"></option>
+							<option value="500" label="500"></option>
+							<option value="600" label="600"></option>
+							<option value="700" label="700"></option>
+							<option value="800" label="800"></option>
+							<option value="900" label="900"></option>
+						</datalist>
+					</div>
+				</div>
+				<div class="form-field">
+					<textarea class="form-control rounded-9 hwp-sans-font" id="try-font" style="height: 480px; resize: none; font-size: 12pt">
+AMONG the many valuable contributions of William Dwight Whitney to linguistic science is one especially important and fundamental principle. It may be stated in these words. In explaining the prehistoric phenomena of language we must assume no other factors than those which we are able to observe and estimate in the historical period of language development. The factors that produced changes in human speech five thousand or ten thousand years ago cannot have been essentially different from those which are now operating to transform living languages. On the basis of this principle we look to-day at a much-discussed problem of Indo-European philology with views very different from the views held by the founders of Comparative Philology and their immediate successors. I refer to the problem, how the Indo-European people came to assign gender to nouns, to distinguish between masculine, feminine, and neuter. This question is of interest to others besides philologists. What man of culture who has learned languages such as the Greek, Latin, or French has not at times wondered that objects which have no possible connection with the natural gender of animals appear constantly in the language as male or female? In German, for example, it is der fuss, but die hand; der geist, but die seele; in Latin, hīc hortus, hīc animus, hīc amor, but haec planta, haec anima, haec felicitas; in Greek, ὁ πλοῦτος, ὁ οἶκος, but ἡ πενία, ἡ οἰκία.
+ 
+This gender distinction pervades all the older Indo-European languages, and must therefore be regarded as having its origin in the time of the pro-ethnic Indo-European community. Not only is the subject itself full of interest, but also the treatment it has received from the philological research of our century. The various efforts made to solve the problem may very aptly illustrate an essential difference which exists between the theories of language development held in the beginning and middle of this century and those which prevail to-day, — a difference of method existing not in comparative linguistics alone, but also in other fields of philological and historical research that border on it.</textarea
+					>
+				</div>
+			</div>
+		</div>
+		<div class="bg-body py-10">
+			<div class="no-fluid-content">
+				<h1 class="text-center">Content Delivery Network</h1>
+				<hr />
+				<p>Use this Content Delivery Network (CDN) for your web app project. Copy and paste these to the <code>&lt;head&gt;</code> on your HTML page.</p>
+				<label for="link-cdn-sans" class="form-label">HWP Sans Mono</label>
+				<div class="input-group mb-3">
+					<input type="text" class="form-control font-monospace" aria-describedby="copy-cdn-sans" id="link-cdn-sans" value='<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSansMono/HwpSansMono.css" rel="stylesheet" />' readonly />
+					<button class="btn-outline theme-inverse input-group-btn" type="button" id="copy-cdn-sans"><i class="fa-solid fa-copy"></i></button>
+				</div>
+				<label for="link-cdn-sans" class="form-label">HWP Sans Mono Unhinted</label>
+				<div class="input-group mb-3">
+					<input type="text" class="form-control font-monospace" aria-describedby="copy-cdn-sans-unhinted" id="link-cdn-sans-unhinted" value='<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSansMono/HwpSansMono-Unhinted.css" rel="stylesheet" />' readonly />
+					<button class="btn-outline theme-inverse input-group-btn" type="button" id="copy-cdn-sans-unhinted"><i class="fa-solid fa-copy"></i></button>
+				</div>
+				<label for="link-cdn-serif" class="form-label">HWP Serif Mono</label>
+				<div class="input-group mb-3">
+					<input type="text" class="form-control font-monospace" aria-describedby="copy-cdn-serif" id="link-cdn-serif" value='<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSerifMono/HwpSerifMono.css" rel="stylesheet" />' readonly />
+					<button class="btn-outline theme-inverse input-group-btn" type="button" id="copy-cdn-serif"><i class="fa-solid fa-copy"></i></button>
+				</div>
+				<label for="link-cdn-serif" class="form-label">HWP Serif Mono Unhinted</label>
+				<div class="input-group mb-3">
+					<input type="text" class="form-control font-monospace" aria-describedby="copy-cdn-serif-unhinted" id="link-cdn-serif-unhinted" value='<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSerifMono/HwpSerifMono-Unhinted.css" rel="stylesheet" />' readonly />
+					<button class="btn-outline theme-inverse input-group-btn" type="button" id="copy-cdn-serif-unhinted"><i class="fa-solid fa-copy"></i></button>
+				</div>
+				<p>For other web projects, please refer to the <a href="https://github.com/hafizulwanandaputra/hwp-mono-font/blob/main/README.md" target="_blank">README.MD</a> file.</p>
+			</div>
+		</div>
+		<div class="bg-2 py-10">
+			<div class="no-fluid-content">
+				<h1 class="text-center">Language Support</h1>
+				<hr />
+				<p>HWP Mono supports 248 language same as Iosevka.</p>
+				<ul id="language-list" class="lh-1">
+					<li>Abkhazian</li>
+					<li>Afar</li>
+					<li>Afrikaans</li>
+					<li>Aghem</li>
+					<li>Akan</li>
+					<li>Akoose</li>
+					<li>Albanian</li>
+					<li>Anii</li>
+					<li>Aragonese</li>
+					<li>Armenian</li>
+					<li>Asturian</li>
+					<li>Asu</li>
+					<li>Atsam</li>
+					<li>Azerbaijani</li>
+					<li>Bafia</li>
+					<li>Baluchi (bal_latn)</li>
+					<li>Bambara</li>
+					<li>Basaa</li>
+					<li>Bashkir</li>
+					<li>Basque</li>
+					<li>Belarusian</li>
+					<li>Bemba</li>
+					<li>Bena</li>
+					<li>Betawi</li>
+					<li>Bosnian</li>
+					<li>Breton</li>
+					<li>Bulgarian</li>
+					<li>Buriat</li>
+					<li>Caddo</li>
+					<li>Catalan</li>
+					<li>Cebuano</li>
+					<li>Central Atlas Tamazight</li>
+					<li>Chechen</li>
+					<li>Chickasaw</li>
+					<li>Chiga</li>
+					<li>Chinese (zh_latn)</li>
+					<li>Choctaw</li>
+					<li>Church Slavic</li>
+					<li>Chuvash</li>
+					<li>Colognian</li>
+					<li>Cornish</li>
+					<li>Corsican</li>
+					<li>Croatian</li>
+					<li>Czech</li>
+					<li>Danish</li>
+					<li>Duala</li>
+					<li>Dutch</li>
+					<li>Embu</li>
+					<li>English</li>
+					<li>Erzya</li>
+					<li>Esperanto</li>
+					<li>Estonian</li>
+					<li>Ewe</li>
+					<li>Ewondo</li>
+					<li>Faroese</li>
+					<li>Filipino</li>
+					<li>Finnish</li>
+					<li>French</li>
+					<li>Friulian</li>
+					<li>Fula</li>
+					<li>Ga</li>
+					<li>Galician</li>
+					<li>Ganda</li>
+					<li>German</li>
+					<li>Greek</li>
+					<li>Guarani</li>
+					<li>Gusii</li>
+					<li>Haitian Creole</li>
+					<li>Hausa</li>
+					<li>Hawaiian</li>
+					<li>Hindi (Latin)</li>
+					<li>Hungarian</li>
+					<li>Icelandic</li>
+					<li>Ido</li>
+					<li>Igbo</li>
+					<li>Inari Sami</li>
+					<li>Indonesian</li>
+					<li>Interlingua</li>
+					<li>Interlingue</li>
+					<li>Inuktitut (iu_latn)</li>
+					<li>Irish</li>
+					<li>Italian</li>
+					<li>Javanese</li>
+					<li>Jju</li>
+					<li>Jola-Fonyi</li>
+					<li>Kabuverdianu</li>
+					<li>Kabyle</li>
+					<li>Kaingang</li>
+					<li>Kako</li>
+					<li>Kalaallisut</li>
+					<li>Kalenjin</li>
+					<li>Kamba</li>
+					<li>Kara-Kalpak</li>
+					<li>Kazakh</li>
+					<li>Kenyang</li>
+					<li>Kikuyu</li>
+					<li>Kinyarwanda</li>
+					<li>Konkani (kok_latn)</li>
+					<li>Koyra Chiini</li>
+					<li>Koyraboro Senni</li>
+					<li>Kpelle</li>
+					<li>Kurdish</li>
+					<li>Kuvi</li>
+					<li>Kwasio</li>
+					<li>Kyrgyz</li>
+					<li>Kʼicheʼ</li>
+					<li>Lakota</li>
+					<li>Langi</li>
+					<li>Latgalian</li>
+					<li>Latin</li>
+					<li>Latvian</li>
+					<li>Laz</li>
+					<li>Ligurian</li>
+					<li>Lingala</li>
+					<li>Lithuanian</li>
+					<li>Lojban</li>
+					<li>Lombard</li>
+					<li>Low German</li>
+					<li>Lower Sorbian</li>
+					<li>Luba-Katanga</li>
+					<li>Lule Sami</li>
+					<li>Luo</li>
+					<li>Luxembourgish</li>
+					<li>Luyia</li>
+					<li>Macedonian</li>
+					<li>Machame</li>
+					<li>Makhuwa</li>
+					<li>Makhuwa-Meetto</li>
+					<li>Makonde</li>
+					<li>Malagasy</li>
+					<li>Malay</li>
+					<li>Maltese</li>
+					<li>Manx</li>
+					<li>Mapuche</li>
+					<li>Masai</li>
+					<li>Meru</li>
+					<li>Metaʼ</li>
+					<li>Mi&#x27;kmaw</li>
+					<li>Mohawk</li>
+					<li>Moksha</li>
+					<li>Mongolian</li>
+					<li>Morisyen</li>
+					<li>Mundang</li>
+					<li>Muscogee</li>
+					<li>Māori</li>
+					<li>Nama</li>
+					<li>Navajo</li>
+					<li>Ngiemboon</li>
+					<li>Ngomba</li>
+					<li>Nheengatu</li>
+					<li>Nigerian Pidgin</li>
+					<li>North Ndebele</li>
+					<li>Northern Frisian</li>
+					<li>Northern Sami</li>
+					<li>Northern Sotho</li>
+					<li>Norwegian</li>
+					<li>Norwegian Bokmål</li>
+					<li>Norwegian Nynorsk</li>
+					<li>Nuer</li>
+					<li>Nyanja</li>
+					<li>Nyankole</li>
+					<li>Obolo</li>
+					<li>Occitan</li>
+					<li>Okanagan</li>
+					<li>Oromo</li>
+					<li>Ossetic</li>
+					<li>Pali</li>
+					<li>Papiamento</li>
+					<li>Piedmontese</li>
+					<li>Pijin</li>
+					<li>Polish</li>
+					<li>Portuguese</li>
+					<li>Prussian</li>
+					<li>Quechua</li>
+					<li>Qʼeqchiʼ</li>
+					<li>Riffian</li>
+					<li>Romanian</li>
+					<li>Romansh</li>
+					<li>Rombo</li>
+					<li>Rundi</li>
+					<li>Russian</li>
+					<li>Rwa</li>
+					<li>Saho</li>
+					<li>Samburu</li>
+					<li>Samogitian</li>
+					<li>Sango</li>
+					<li>Sangu</li>
+					<li>Sardinian</li>
+					<li>Scottish Gaelic</li>
+					<li>Sena</li>
+					<li>Serbian</li>
+					<li>Shambala</li>
+					<li>Shona</li>
+					<li>Sicilian</li>
+					<li>Sidamo</li>
+					<li>Silesian</li>
+					<li>Skolt Sami</li>
+					<li>Slovak</li>
+					<li>Slovenian</li>
+					<li>Soga</li>
+					<li>Somali</li>
+					<li>South Ndebele</li>
+					<li>Southern Sami</li>
+					<li>Southern Sotho</li>
+					<li>Spanish</li>
+					<li>Sundanese</li>
+					<li>Swahili</li>
+					<li>Swati</li>
+					<li>Swedish</li>
+					<li>Swiss German</li>
+					<li>Tachelhit (shi_latn)</li>
+					<li>Taita</li>
+					<li>Tajik</li>
+					<li>Taroko</li>
+					<li>Tasawaq</li>
+					<li>Tatar</li>
+					<li>Teso</li>
+					<li>Tok Pisin</li>
+					<li>Toki Pona</li>
+					<li>Tongan</li>
+					<li>Tsonga</li>
+					<li>Tswana</li>
+					<li>Turkish</li>
+					<li>Turkmen</li>
+					<li>Tuvinian</li>
+					<li>Tyap</li>
+					<li>Ukrainian</li>
+					<li>Upper Sorbian</li>
+					<li>Uzbek</li>
+					<li>Vai (vai_latn)</li>
+					<li>Venda</li>
+					<li>Venetian</li>
+					<li>Vietnamese</li>
+					<li>Volapük</li>
+					<li>Vunjo</li>
+					<li>Walloon</li>
+					<li>Walser</li>
+					<li>Warlpiri</li>
+					<li>Welsh</li>
+					<li>Western Frisian</li>
+					<li>Wolof</li>
+					<li>Xhosa</li>
+					<li>Yakut</li>
+					<li>Yangben</li>
+					<li>Yoruba</li>
+					<li>Zarma</li>
+					<li>Zhuang</li>
+					<li>Zulu</li>
+				</ul>
+			</div>
+		</div>
+		<div class="bg-body py-10">
+			<div class="no-fluid-content">
+				<div class="text-center">
+					<div class="fg-4">© <span style="font-weight: 900">HWP</span><span style="font-weight: 100">web</span></div>
+					<div class="fg-4 fs-xs">
+						HWP Mono is licensed under <a href="https://openfontlicense.org/" target="_blank" rel="noopener noreferrer">SIL Open Font License 1.1</a>. Based on
+						<a href="https://github.com/be5invis/Iosevka" target="_blank" rel="noopener noreferrer">Iosevka</a>
+						by Renzhi Li (Belleve Invis).
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+	<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+	<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/axios@latest/dist/axios.min.js"></script>
+	<script src="assets_public/fontawesome/js/all.js"></script>
+	<script src="assets/js/copy-cdn.js"></script>
+	<script src="assets/js/fetch-api.js"></script>
+	<script src="assets/js/font-resize.js" type="module"></script>
+</html>
