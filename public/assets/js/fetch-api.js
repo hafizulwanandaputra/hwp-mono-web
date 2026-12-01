@@ -4,13 +4,18 @@ $(document).ready(function () {
 		.then(function (response) {
 			const release = response.data;
 
-			const publishedAt = new Date(release.published_at).toLocaleDateString("id-ID", {
+			const publishedAt = new Date(release.published_at).toLocaleDateString("en-US", {
 				day: "numeric",
 				month: "long",
 				year: "numeric",
+				hour: "2-digit",
+				minute: "2-digit",
+				second: "2-digit",
+				hour12: false,
+				timeZone: "UTC",
 			});
 
-			$("#latest-version").text(`${release.tag_name} (${publishedAt})`);
+			$("#latest-version").html(`${release.tag_name}<br><small>${publishedAt} UTC</small>`);
 
 			if (release.browser_download_url) {
 				$("#download-link").removeClass("disabled").removeAttr("aria-disabled").attr("href", release.browser_download_url);

@@ -73,8 +73,10 @@
 					<h1 class="fs-6xl hwp-sans-font"><span style="font-weight: 900">HWP</span> <span style="font-weight: 100">Mono</span></h1>
 					<h3 class="fw-light">Monospaced font based on Iosevka • made by Hafizul Wananda Putra</h3>
 					<p class="mt-10">Current version: <span id="latest-version"></span></p>
-					<a class="btn-solid btn-lg theme-primary fs-xl" id="download-link" href="#" role="button"><i class="fa-solid fa-download"></i> Download Font</a>
-					<a class="btn-subtle btn-lg theme-inverse fs-xl" id="github-link" href="https://github.com/hafizulwanandaputra/hwp-mono-font" role="button" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+					<div>
+						<a class="btn-solid btn-lg theme-primary fs-lg" id="download-link" href="#" role="button"><i class="fa-solid fa-download"></i> Download</a>
+						<a class="btn-subtle btn-lg theme-secondary fs-lg border" id="github-link" href="https://github.com/hafizulwanandaputra/hwp-mono-font" role="button" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -103,6 +105,18 @@
 								<tr>
 									<th class="overflow-auto text-break hwp-sans-font fs-xl fw-normal">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 1234567890.,:;!@#$%^*()/|\</th>
 									<td class="overflow-auto text-break iosevka-ss06-font fs-xl fw-normal">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 1234567890.,:;!@#$%^*()/|\</td>
+								</tr>
+							</tbody>
+							<thead>
+								<tr>
+									<th scope="col">HWP Serif Mono</th>
+									<th scope="col">Iosevka Slab SS06</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto text-break hwp-serif-font fs-xl fw-normal">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 1234567890.,:;!@#$%^*()/|\</th>
+									<td class="overflow-auto text-break iosevka-slab-ss06-font fs-xl fw-normal">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz 1234567890.,:;!@#$%^*()/|\</td>
 								</tr>
 							</tbody>
 						</table>
@@ -192,6 +206,18 @@
 									<td class="overflow-auto iosevka-ss06-font fs-xl fw-normal">Regular AaBbYyZz123<br /><em>Italic AaBbYyZz123</em><br /><span class="iosevka-ss06-oblique-font fg-4">Oblique AaBbYyZz123</span></td>
 								</tr>
 							</tbody>
+							<thead>
+								<tr>
+									<th scope="col">HWP Serif Mono</th>
+									<th scope="col">Iosevka Slab SS06</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th class="overflow-auto hwp-serif-font fs-xl fw-normal">Regular AaBbYyZz123<br /><em>Italic AaBbYyZz123</em></th>
+									<td class="overflow-auto iosevka-slab-ss06-font fs-xl fw-normal">Regular AaBbYyZz123<br /><em>Italic AaBbYyZz123</em><br /><span class="iosevka-slab-ss06-oblique-font fg-4">Oblique AaBbYyZz123</span></td>
+								</tr>
+							</tbody>
 						</table>
 					</li>
 				</ol>
@@ -216,88 +242,114 @@
 				<h2>Characters</h2>
 				<p>HWP Mono font includes Latin, Greek, Cyrillic, and Armenian Scripts.</p>
 				<div class="p-5 mb-3 rounded-9 bg-3">
-					<label for="fontWeight1" class="form-label">Font Weight</label>
-					<div class="form-range">
-						<input type="range" class="form-range-input" min="100" max="900" step="100" value="400" list="fontWeight1List" id="fontWeight1" />
+					<div class="row row-cols-2">
+						<div class="mb-3">
+							<legend for="fontFamily1" class="form-label">Font Family</legend>
+							<div>
+								<div class="form-field">
+									<input class="radio" name="fontFamily1" type="radio" id="fontFamily1Sans" value="sans" />
+									<label for="fontFamily1Sans" class="hwp-sans-font">HWP Sans Mono</label>
+								</div>
+								<div class="form-field">
+									<input class="radio" name="fontFamily1" type="radio" id="fontFamily1Serif" value="serif" />
+									<label for="fontFamily1Serif" class="hwp-serif-font">HWP Serif Mono</label>
+								</div>
+							</div>
+						</div>
+						<div class="mb-3">
+							<legend for="fontSlopes1" class="form-label">Font Slopes</legend>
+							<div>
+								<div class="form-field">
+									<input class="radio" name="fontSlopes1" type="radio" id="fontSlopes1Regular" value="normal" />
+									<label for="fontSlopes1Regular" class="hwp-sans-font fst-normal">Regular</label>
+								</div>
+								<div class="form-field">
+									<input class="radio" name="fontSlopes1" type="radio" id="fontSlopes1Italic" value="italic" />
+									<label for="fontSlopes1Italic" class="hwp-sans-font fst-italic">Italic</label>
+								</div>
+							</div>
+						</div>
 					</div>
-					<small class="form-text">Drag the slider to set the font weight</small>
-					<datalist id="fontWeight1List">
-						<option value="100" label="100"></option>
-						<option value="200" label="200"></option>
-						<option value="300" label="300"></option>
-						<option value="400" label="400"></option>
-						<option value="500" label="500"></option>
-						<option value="600" label="600"></option>
-						<option value="700" label="700"></option>
-						<option value="800" label="800"></option>
-						<option value="900" label="900"></option>
-					</datalist>
+					<div>
+						<label for="fontWeight1" class="form-label">Font Weight <span class="badge theme-inverse" id="fontWeight1Value">400</span></label>
+						<div class="form-range">
+							<input type="range" class="form-range-input" min="100" max="900" step="100" value="400" list="fontWeight1List" id="fontWeight1" />
+						</div>
+						<small class="form-text">Drag the slider to set the font weight</small>
+					</div>
 				</div>
 				<h3>Latin</h3>
-				<div class="row row-cols-2 fs-xl pb-5">
-					<div class="hwp-sans-font large-preview">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz Àà Áá Ââ Ãã Ää Åå Āā Ăă Ąą Ææ Çç Ćć Ĉĉ Ċċ Čč Ðð Ďď Đđ Èè Éé Êê Ëë Ēē Ĕĕ Ėė Ęę Ěě Ìì Íí Îî Ïï Ĩĩ Īī Ĭĭ Įį İi Ññ Ńń Ņņ Ňň Òò Óó Ôô Õõ Öö Øø Ōō Ŏŏ Őő Œœ Ŕŕ Ŗŗ Řř Śś Ŝŝ Şş Šš Ùù Úú Ûû Üü Ũũ Ūū Ŭŭ Ůů Űű Ųų Ýý Ŷŷ Ÿÿ Źź Żż Žž Þþ ẞß</div>
-					<div class="hwp-serif-font large-preview">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz Àà Áá Ââ Ãã Ää Åå Āā Ăă Ąą Ææ Çç Ćć Ĉĉ Ċċ Čč Ðð Ďď Đđ Èè Éé Êê Ëë Ēē Ĕĕ Ėė Ęę Ěě Ìì Íí Îî Ïï Ĩĩ Īī Ĭĭ Įį İi Ññ Ńń Ņņ Ňň Òò Óó Ôô Õõ Öö Øø Ōō Ŏŏ Őő Œœ Ŕŕ Ŗŗ Řř Śś Ŝŝ Şş Šš Ùù Úú Ûû Üü Ũũ Ūū Ŭŭ Ůů Űű Ųų Ýý Ŷŷ Ÿÿ Źź Żż Žž Þþ ẞß</div>
+				<div class="fs-xl pb-5">
+					<div class="hwp-sans-font large-preview fst-normal">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz Àà Áá Ââ Ãã Ää Åå Āā Ăă Ąą Ææ Çç Ćć Ĉĉ Ċċ Čč Ðð Ďď Đđ Èè Éé Êê Ëë Ēē Ĕĕ Ėė Ęę Ěě Ìì Íí Îî Ïï Ĩĩ Īī Ĭĭ Įį İi Ññ Ńń Ņņ Ňň Òò Óó Ôô Õõ Öö Øø Ōō Ŏŏ Őő Œœ Ŕŕ Ŗŗ Řř Śś Ŝŝ Şş Šš Ùù Úú Ûû Üü Ũũ Ūū Ŭŭ Ůů Űű Ųų Ýý Ŷŷ Ÿÿ Źź Żż Žž Þþ ẞß</div>
 				</div>
 				<h3>Greek</h3>
-				<div class="row row-cols-2 fs-xl pb-5">
-					<div class="hwp-sans-font large-preview">Αα Ββ Γγ Δδ Εε Ζζ Ηη Θθ Ιι Κκ Λλ Μμ Νν Ξξ Οο Ππ Ρρ Σσ Ττ Υυ Φφ Χχ Ψψ Ωω Άά Έέ Ήή Ίί Όό Ύύ Ώώ Ϊϊ Ϋϋ ΐ ΰ Σς ϐ ϑ ϕ ϖ</div>
-					<div class="hwp-serif-font large-preview">Αα Ββ Γγ Δδ Εε Ζζ Ηη Θθ Ιι Κκ Λλ Μμ Νν Ξξ Οο Ππ Ρρ Σσ Ττ Υυ Φφ Χχ Ψψ Ωω Άά Έέ Ήή Ίί Όό Ύύ Ώώ Ϊϊ Ϋϋ ΐ ΰ Σς ϐ ϑ ϕ ϖ</div>
+				<div class="fs-xl pb-5">
+					<div class="hwp-sans-font large-preview fst-normal">Αα Ββ Γγ Δδ Εε Ζζ Ηη Θθ Ιι Κκ Λλ Μμ Νν Ξξ Οο Ππ Ρρ Σσ Ττ Υυ Φφ Χχ Ψψ Ωω Άά Έέ Ήή Ίί Όό Ύύ Ώώ Ϊϊ Ϋϋ ΐ ΰ Σς ϐ ϑ ϕ ϖ</div>
 				</div>
 				<h3>Cyrillic</h3>
-				<div class="row row-cols-2 fs-xl pb-5">
-					<div class="hwp-sans-font large-preview">Аа Бб Вв Гг Дд Ее Ёё Жж Зз Ии Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф Хх Цц Чч Шш Щщ Ъъ Ыы Ьь Ээ Юю Яя Ѓѓ Ѕѕ Іі Її Јј Љљ Њњ Ћћ Ќќ Ўў Џџ</div>
-					<div class="hwp-serif-font large-preview">Аа Бб Вв Гг Дд Ее Ёё Жж Зз Ии Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф Хх Цц Чч Шш Щщ Ъъ Ыы Ьь Ээ Юю Яя Ѓѓ Ѕѕ Іі Її Јј Љљ Њњ Ћћ Ќќ Ўў Џџ</div>
+				<div class="fs-xl pb-5">
+					<div class="hwp-sans-font large-preview fst-normal">Аа Бб Вв Гг Дд Ее Ёё Жж Зз Ии Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф Хх Цц Чч Шш Щщ Ъъ Ыы Ьь Ээ Юю Яя Ѓѓ Ѕѕ Іі Її Јј Љљ Њњ Ћћ Ќќ Ўў Џџ</div>
 				</div>
 				<h3>Armenian</h3>
-				<div class="row row-cols-2 fs-xl pb-5">
-					<div class="hwp-sans-font large-preview">Աա Բբ Գգ Դդ Եե Զզ Էէ Ըը Թթ Ժժ Իի Լլ Խխ Ծծ Կկ Հհ Ձձ Ղղ Ճճ Մմ Յյ Նն Շշ Ոո Չչ Պպ Ջջ Ռռ Սս Վվ Տտ Րր Ցց Ււ Փփ Քք Օօ Ֆֆ</div>
-					<div class="hwp-serif-font large-preview">Աա Բբ Գգ Դդ Եե Զզ Էէ Ըը Թթ Ժժ Իի Լլ Խխ Ծծ Կկ Հհ Ձձ Ղղ Ճճ Մմ Յյ Նն Շշ Ոո Չչ Պպ Ջջ Ռռ Սս Վվ Տտ Րր Ցց Ււ Փփ Քք Օօ Ֆֆ</div>
+				<div class="fs-xl pb-5">
+					<div class="hwp-sans-font large-preview fst-normal">Աա Բբ Գգ Դդ Եե Զզ Էէ Ըը Թթ Ժժ Իի Լլ Խխ Ծծ Կկ Հհ Ձձ Ղղ Ճճ Մմ Յյ Նն Շշ Ոո Չչ Պպ Ջջ Ռռ Սս Վվ Տտ Րր Ցց Ււ Փփ Քք Օօ Ֆֆ</div>
 				</div>
 				<h3>Numbers and Punctuations</h3>
-				<div class="row row-cols-2 fs-xl pb-5">
-					<div class="hwp-sans-font large-preview">0123456789 ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~</div>
-					<div class="hwp-serif-font large-preview">0123456789 ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~</div>
+				<div class="fs-xl pb-5">
+					<div class="hwp-sans-font large-preview fst-normal">0123456789 ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~</div>
 				</div>
 				<h2>Text Examples</h2>
 				<h3>Article 1 of the Universal Declaration of Human Rights (UDHR)</h3>
 				<div class="p-5 mb-3 rounded-9 bg-3">
-					<label for="fontWeight2" class="form-label">Font Weight</label>
-					<div class="form-range">
-						<input type="range" class="form-range-input" min="100" max="900" step="100" value="400" list="fontWeight2List" id="fontWeight2" />
+					<div class="row row-cols-2">
+						<div class="mb-3">
+							<legend for="fontFamily2" class="form-label">Font Family</legend>
+							<div>
+								<div class="form-field">
+									<input class="radio" name="fontFamily2" type="radio" id="fontFamily2Sans" value="sans" />
+									<label for="fontFamily2Sans" class="hwp-sans-font">HWP Sans Mono</label>
+								</div>
+								<div class="form-field">
+									<input class="radio" name="fontFamily2" type="radio" id="fontFamily2Serif" value="serif" />
+									<label for="fontFamily2Serif" class="hwp-serif-font">HWP Serif Mono</label>
+								</div>
+							</div>
+						</div>
+						<div class="mb-3">
+							<legend for="fontSlopes2" class="form-label">Font Slopes</legend>
+							<div>
+								<div class="form-field">
+									<input class="radio" name="fontSlopes2" type="radio" id="fontSlopes2Regular" value="normal" />
+									<label for="fontSlopes2Regular" class="hwp-sans-font fst-normal">Regular</label>
+								</div>
+								<div class="form-field">
+									<input class="radio" name="fontSlopes2" type="radio" id="fontSlopes2Italic" value="italic" />
+									<label for="fontSlopes2Italic" class="hwp-sans-font fst-italic">Italic</label>
+								</div>
+							</div>
+						</div>
 					</div>
-					<small class="form-text">Drag the slider to set the font weight</small>
-					<datalist id="fontWeight2List">
-						<option value="100" label="100"></option>
-						<option value="200" label="200"></option>
-						<option value="300" label="300"></option>
-						<option value="400" label="400"></option>
-						<option value="500" label="500"></option>
-						<option value="600" label="600"></option>
-						<option value="700" label="700"></option>
-						<option value="800" label="800"></option>
-						<option value="900" label="900"></option>
-					</datalist>
+					<div>
+						<label for="fontWeight2" class="form-label">Font Weight <span class="badge theme-inverse" id="fontWeight2Value">400</span></label>
+						<div class="form-range">
+							<input type="range" class="form-range-input" min="100" max="900" step="100" value="400" list="fontWeight2List" id="fontWeight2" />
+						</div>
+						<small class="form-text">Drag the slider to set the font weight</small>
+					</div>
 				</div>
-				<div class="row row-cols-2 fs-md pb-5">
-					<div class="hwp-sans-font text-preview">
-						<p>All human beings are born free and equal in dignity and rights.</p>
-						<p>Wszyscy ludzie rodzą się wolni i równi w godności i prawach.</p>
-						<p>Bütün insanlar azad, ləyaqət və hüquqlar baxımından bərabər doğulurlar.</p>
-						<p>Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα.</p>
-						<p>Все люди рождаются свободными и равными в своём достоинстве и правах.</p>
-						<p>Барлық адамдар тумысынан еркін және қадір-қасиеті мен құқықтары тең болып дүниеге келеді.</p>
-						<p>Сва људска бића рађају се слободна и једнака у достојанству и правима.</p>
-						<p>Բոլոր մարդիկ ծնվում են ազատ և հավասար իրենց արժանապատվությամբ և իրավունքներով։</p>
-					</div>
-					<div class="hwp-serif-font text-preview">
-						<p>All human beings are born free and equal in dignity and rights.</p>
-						<p>Wszyscy ludzie rodzą się wolni i równi w godności i prawach.</p>
-						<p>Bütün insanlar azad, ləyaqət və hüquqlar baxımından bərabər doğulurlar.</p>
-						<p>Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα.</p>
-						<p>Все люди рождаются свободными и равными в своём достоинстве и правах.</p>
-						<p>Барлық адамдар тумысынан еркін және қадір-қасиеті мен құқықтары тең болып дүниеге келеді.</p>
-						<p>Сва људска бића рађају се слободна и једнака у достојанству и правима.</p>
-						<p>Բոլոր մարդիկ ծնվում են ազատ և հավասար իրենց արժանապատվությամբ և իրավունքներով։</p>
+				<div class="fs-md pb-5">
+					<div class="hwp-sans-font text-preview fst-normal">
+						<p lang="en"><span class="badge theme-inverse">EN</span> All human beings are born free and equal in dignity and rights.</p>
+						<p lang="pl"><span class="badge theme-inverse">PL</span> Wszyscy ludzie rodzą się wolni i równi w godności i prawach.</p>
+						<p lang="ro"><span class="badge theme-inverse">RO</span> Toate ființele omenești se nasc nesupuse și asemenea în prețuire și în drepturi.</p>
+						<p lang="az"><span class="badge theme-inverse">AZ</span> Bütün insanlar azad, ləyaqət və hüquqlar baxımından bərabər doğulurlar.</p>
+						<p lang="el"><span class="badge theme-inverse">EL</span> Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα.</p>
+						<p lang="ru"><span class="badge theme-inverse">RU</span> Все люди рождаются свободными и равными в своём достоинстве и правах.</p>
+						<p lang="kk"><span class="badge theme-inverse">KK</span> Барлық адамдар тумысынан еркін және қадір-қасиеті мен құқықтары тең болып дүниеге келеді.</p>
+						<p lang="sr"><span class="badge theme-inverse">SR</span> Сва људска бића рађају се слободна и једнака у достојанству и правима.</p>
+						<p lang="mk"><span class="badge theme-inverse">MK</span> Сите човечки суштества се раѓаат слободни и еднакви по достоинство и права.</p>
+						<p lang="bg"><span class="badge theme-inverse">BG</span> Всички хора се раждат свободни и равни по достойнство и права.</p>
+						<p lang="hy"><span class="badge theme-inverse">HY</span> Բոլոր մարդիկ ծնվում են ազատ և հավասար իրենց արժանապատվությամբ և իրավունքներով։</p>
 					</div>
 				</div>
 				<h2>Try It!</h2>
@@ -305,64 +357,66 @@
 				<div class="p-5 mb-3 rounded-9 bg-3">
 					<div class="row row-cols-2">
 						<div class="mb-3">
-							<legend for="fontFamily" class="form-label">Font Family</legend>
+							<legend for="fontFamily3" class="form-label">Font Family</legend>
 							<div>
 								<div class="form-field">
-									<input class="radio" name="fontFamily" type="radio" id="fontFamilySans" value="sans" />
-									<label for="fontFamilySans" class="hwp-sans-font">HWP Sans Mono</label>
+									<input class="radio" name="fontFamily3" type="radio" id="fontFamily3Sans" value="sans" />
+									<label for="fontFamily3Sans" class="hwp-sans-font">HWP Sans Mono</label>
 								</div>
 								<div class="form-field">
-									<input class="radio" name="fontFamily" type="radio" id="fontFamilySerif" value="serif" />
-									<label for="fontFamilySerif" class="hwp-serif-font">HWP Serif Mono</label>
+									<input class="radio" name="fontFamily3" type="radio" id="fontFamily3Serif" value="serif" />
+									<label for="fontFamily3Serif" class="hwp-serif-font">HWP Serif Mono</label>
 								</div>
 							</div>
 						</div>
 						<div class="mb-3">
-							<legend for="fontSlopes" class="form-label">Font Slopes</legend>
+							<legend for="fontSlopes3" class="form-label">Font Slopes</legend>
 							<div>
 								<div class="form-field">
-									<input class="radio" name="fontSlopes" type="radio" id="fontSlopesRegular" value="normal" />
-									<label for="fontSlopesRegular" class="hwp-sans-font fst-normal">Regular</label>
+									<input class="radio" name="fontSlopes3" type="radio" id="fontSlopes3Regular" value="normal" />
+									<label for="fontSlopes3Regular" class="hwp-sans-font fst-normal">Regular</label>
 								</div>
 								<div class="form-field">
-									<input class="radio" name="fontSlopes" type="radio" id="fontSlopesItalic" value="italic" />
-									<label for="fontSlopesItalic" class="hwp-sans-font fst-italic">Italic</label>
+									<input class="radio" name="fontSlopes3" type="radio" id="fontSlopes3Italic" value="italic" />
+									<label for="fontSlopes3Italic" class="hwp-sans-font fst-italic">Italic</label>
 								</div>
 							</div>
 						</div>
 					</div>
 					<div class="mb-3">
-						<label for="fontSize" class="form-label">Font Size <span class="badge theme-inverse" id="fontSizeValue">12 pt</span></label>
+						<label for="fontSize" class="form-label">Font Size <span class="badge theme-inverse" id="fontSizeValue">12</span></label>
 						<div class="form-range">
 							<input type="range" class="form-range-input" min="8" max="72" step="1" value="12" id="fontSize" />
 						</div>
 						<small class="form-text">Drag the slider to set the font size</small>
 					</div>
 					<div>
-						<label for="fontWeight3" class="form-label">Font Weight</label>
+						<label for="fontWeight3" class="form-label">Font Weight <span class="badge theme-inverse" id="fontWeight3Value">400</span></label>
 						<div class="form-range">
 							<input type="range" class="form-range-input" min="100" max="900" step="100" value="400" list="fontWeight3List" id="fontWeight3" />
 						</div>
 						<small class="form-text">Drag the slider to set the font weight</small>
-						<datalist id="fontWeight3List">
-							<option value="100" label="100"></option>
-							<option value="200" label="200"></option>
-							<option value="300" label="300"></option>
-							<option value="400" label="400"></option>
-							<option value="500" label="500"></option>
-							<option value="600" label="600"></option>
-							<option value="700" label="700"></option>
-							<option value="800" label="800"></option>
-							<option value="900" label="900"></option>
-						</datalist>
+					</div>
+					<div>
+						<label for="fontLang" class="form-label">ISO 639-1 Language Code</label>
+						<select class="form-control" id="fontLang">
+							<option value="" selected>Not Specified</option>
+							<option value="bg">Bulgarian (bg)</option>
+							<option value="el">Greek (el)</option>
+							<option value="en">English (en)</option>
+							<option value="hy">Armenian (hy)</option>
+							<option value="mk">Macedonian (mk)</option>
+							<option value="ro">Romanian (ro)</option>
+							<option value="ru">Russian (ru)</option>
+							<option value="sr">Serbian (sr)</option>
+						</select>
 					</div>
 				</div>
 				<div class="form-field">
-					<textarea class="form-control rounded-9 hwp-sans-font" id="try-font" style="height: 480px; resize: none; font-size: 12pt">
-AMONG the many valuable contributions of William Dwight Whitney to linguistic science is one especially important and fundamental principle. It may be stated in these words. In explaining the prehistoric phenomena of language we must assume no other factors than those which we are able to observe and estimate in the historical period of language development. The factors that produced changes in human speech five thousand or ten thousand years ago cannot have been essentially different from those which are now operating to transform living languages. On the basis of this principle we look to-day at a much-discussed problem of Indo-European philology with views very different from the views held by the founders of Comparative Philology and their immediate successors. I refer to the problem, how the Indo-European people came to assign gender to nouns, to distinguish between masculine, feminine, and neuter. This question is of interest to others besides philologists. What man of culture who has learned languages such as the Greek, Latin, or French has not at times wondered that objects which have no possible connection with the natural gender of animals appear constantly in the language as male or female? In German, for example, it is der fuss, but die hand; der geist, but die seele; in Latin, hīc hortus, hīc animus, hīc amor, but haec planta, haec anima, haec felicitas; in Greek, ὁ πλοῦτος, ὁ οἶκος, but ἡ πενία, ἡ οἰκία.
- 
-This gender distinction pervades all the older Indo-European languages, and must therefore be regarded as having its origin in the time of the pro-ethnic Indo-European community. Not only is the subject itself full of interest, but also the treatment it has received from the philological research of our century. The various efforts made to solve the problem may very aptly illustrate an essential difference which exists between the theories of language development held in the beginning and middle of this century and those which prevail to-day, — a difference of method existing not in comparative linguistics alone, but also in other fields of philological and historical research that border on it.</textarea
-					>
+					<div class="d-grid gap-2">
+						<button class="btn-outline rounded-9 theme-danger" type="button" id="fontReset">Reset Text</button>
+					</div>
+					<textarea class="form-control rounded-9 hwp-sans-font" id="try-font" style="height: 480px; resize: none; font-size: 12pt"></textarea>
 				</div>
 			</div>
 		</div>
@@ -370,26 +424,26 @@ This gender distinction pervades all the older Indo-European languages, and must
 			<div class="no-fluid-content">
 				<h1 class="text-center">Content Delivery Network</h1>
 				<hr />
-				<p>Use this Content Delivery Network (CDN) for your web app project. Copy and paste these to the <code>&lt;head&gt;</code> on your HTML page.</p>
+				<p>Use this Content Delivery Network (CDN) for your web app project. Copy the field and paste to the <code>&lt;head&gt;</code> on your HTML page.</p>
 				<label for="link-cdn-sans" class="form-label">HWP Sans Mono</label>
 				<div class="input-group mb-3">
 					<input type="text" class="form-control font-monospace" aria-describedby="copy-cdn-sans" id="link-cdn-sans" value='<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSansMono/HwpSansMono.css" rel="stylesheet" />' readonly />
-					<button class="btn-outline theme-inverse input-group-btn" type="button" id="copy-cdn-sans"><i class="fa-solid fa-copy"></i></button>
+					<button class="btn-subtle border theme-inverse input-group-btn" type="button" id="copy-cdn-sans"><i class="fa-solid fa-copy"></i></button>
 				</div>
 				<label for="link-cdn-sans" class="form-label">HWP Sans Mono Unhinted</label>
 				<div class="input-group mb-3">
 					<input type="text" class="form-control font-monospace" aria-describedby="copy-cdn-sans-unhinted" id="link-cdn-sans-unhinted" value='<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSansMono/HwpSansMono-Unhinted.css" rel="stylesheet" />' readonly />
-					<button class="btn-outline theme-inverse input-group-btn" type="button" id="copy-cdn-sans-unhinted"><i class="fa-solid fa-copy"></i></button>
+					<button class="btn-subtle border theme-inverse input-group-btn" type="button" id="copy-cdn-sans-unhinted"><i class="fa-solid fa-copy"></i></button>
 				</div>
 				<label for="link-cdn-serif" class="form-label">HWP Serif Mono</label>
 				<div class="input-group mb-3">
 					<input type="text" class="form-control font-monospace" aria-describedby="copy-cdn-serif" id="link-cdn-serif" value='<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSerifMono/HwpSerifMono.css" rel="stylesheet" />' readonly />
-					<button class="btn-outline theme-inverse input-group-btn" type="button" id="copy-cdn-serif"><i class="fa-solid fa-copy"></i></button>
+					<button class="btn-subtle border theme-inverse input-group-btn" type="button" id="copy-cdn-serif"><i class="fa-solid fa-copy"></i></button>
 				</div>
 				<label for="link-cdn-serif" class="form-label">HWP Serif Mono Unhinted</label>
 				<div class="input-group mb-3">
 					<input type="text" class="form-control font-monospace" aria-describedby="copy-cdn-serif-unhinted" id="link-cdn-serif-unhinted" value='<link href="https://cdn.jsdelivr.net/gh/hafizulwanandaputra/hwp-mono-font@main/dist/HwpSerifMono/HwpSerifMono-Unhinted.css" rel="stylesheet" />' readonly />
-					<button class="btn-outline theme-inverse input-group-btn" type="button" id="copy-cdn-serif-unhinted"><i class="fa-solid fa-copy"></i></button>
+					<button class="btn-subtle border theme-inverse input-group-btn" type="button" id="copy-cdn-serif-unhinted"><i class="fa-solid fa-copy"></i></button>
 				</div>
 				<p>For other web projects, please refer to the <a href="https://github.com/hafizulwanandaputra/hwp-mono-font/blob/main/README.md" target="_blank">README.MD</a> file.</p>
 			</div>
