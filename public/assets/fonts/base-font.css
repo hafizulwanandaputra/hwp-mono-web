@@ -1,6 +1,5 @@
 :root,
 :host {
-  --bs-body-font-family: "HWP Sans Mono Web", ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
   --bs-font-mono: "HWP Sans Mono Web", ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
 }
 

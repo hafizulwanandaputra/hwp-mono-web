@@ -48,6 +48,11 @@
 				max-width: 1140px;
 			}
 
+			#changelogContents {
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+
 			#language-list {
 				column-count: 2; /* 2 columns on screens under 540px */
 				column-gap: 30px;
@@ -72,7 +77,7 @@
 			<div class="no-fluid-content">
 				<div class="text-center">
 					<h1 class="fs-6xl hwp-sans-font"><span style="font-weight: 900">HWP</span> <span style="font-weight: 100">Mono</span></h1>
-					<h3 class="fw-light">Monospaced font based on Iosevka • made by Hafizul Wananda Putra</h3>
+					<h3 class="fw-light hwp-sans-font">Monospaced font based on Iosevka • made by Hafizul Wananda Putra</h3>
 					<p class="mt-10">Current version: <span id="latest-version"></span></p>
 					<div>
 						<a class="btn-solid btn-lg theme-primary fs-lg" id="download-link" href="#" role="button"><i class="fa-solid fa-download"></i> Download</a>
@@ -222,6 +227,16 @@
 						</table>
 					</li>
 				</ol>
+				<div class="d-grid gap-2">
+					<button class="btn-solid rounded-9 theme-inverse" type="button" id="changelog-btn">Full Changelog</button>
+				</div>
+				<dialog class="dialog dialog dialog-xl lg-down:dialog-fullscreen dialog-scrollable" id="changelogDialog" aria-labelledby="changelogDialogLabel">
+					<div class="dialog-header">
+						<h1 class="dialog-title" id="changelogDialogLabel" tabindex="-1" autofocus>Changelog</h1>
+						<button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+					</div>
+					<div class="dialog-body font-monospace fs-xs" id="changelogContents">Loading contents, please wait!...</div>
+				</dialog>
 			</div>
 		</div>
 		<div class="bg-2 py-10">
@@ -415,7 +430,7 @@
 				</div>
 				<div class="form-field">
 					<div class="d-grid gap-2">
-						<button class="btn-outline rounded-9 theme-danger" type="button" id="fontReset">Reset Text</button>
+						<button class="btn-solid rounded-9 theme-danger" type="button" id="fontReset">Reset Text</button>
 					</div>
 					<textarea class="form-control rounded-9 hwp-sans-font" id="try-font" style="height: 480px; resize: none; font-size: 12pt"></textarea>
 				</div>
@@ -723,6 +738,7 @@
 	<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/axios@latest/dist/axios.min.js"></script>
 	<script src="assets_public/fontawesome/js/all.js"></script>
+	<script src="assets/js/changelog-dialog.js"></script>
 	<script src="assets/js/copy-cdn.js"></script>
 	<script src="assets/js/fetch-api.js"></script>
 	<script src="assets/js/font-resize.js" type="module"></script>
